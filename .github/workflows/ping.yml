@@ -1,0 +1,14 @@
+name: keepalive
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: warm the site
+        run: |
+          for path in / /contact /polish-preschool; do
+            curl -sL --max-time 90 -o /dev/null -w "%{http_code} ${path} TTFB %{time_starttransfer}s\n" "https://fantasyislandacademy.com${path}" || true
+          done
